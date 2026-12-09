@@ -31,3 +31,9 @@ key.properties
 **/ios/Flutter/Generated.xcconfig
 **/ios/Flutter/flutter_export_environment.sh
 **/ios/Runner/GeneratedPluginRegistrant.*
+
+# Yerel yardımcı dosyalar
+*.log
+kontrol.bat
+kontrol.txt
+test.bat

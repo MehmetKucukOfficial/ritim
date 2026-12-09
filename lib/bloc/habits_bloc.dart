@@ -39,7 +39,11 @@ class HabitsBloc extends Bloc<HabitsEvent, HabitsState> {
       };
 
   Future<void> _load(Emitter<HabitsState> emit) async {
-    emit(state.copyWith(status: HabitsStatus.loading));
+    // Başlangıç durumu zaten "loading"; yalnızca hatadan sonra yeniden
+    // denerken yayınlanır. (Bloc ilk emit'i eşit olsa bile yayınlar.)
+    if (state.status != HabitsStatus.loading) {
+      emit(state.copyWith(status: HabitsStatus.loading));
+    }
     try {
       final habits = await _repository.load();
       emit(HabitsState(status: HabitsStatus.ready, habits: habits));
